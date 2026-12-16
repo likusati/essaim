@@ -12,6 +12,7 @@
 <meta name="description" content="Un jeu de blocs qui tombent, au doigt sur iPhone et iPad.">
 <link rel="apple-touch-icon" href="cascade-icon.png">
 <link rel="icon" href="cascade-icon.png">
+<link rel="manifest" href="cascade.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cascade">
 <meta property="og:description" content="Un jeu de blocs qui tombent, au doigt sur iPhone et iPad.">
@@ -44,6 +45,9 @@ aside{flex:none;width:72px;display:flex;flex-direction:column;gap:6px}
 #board{display:block;background:var(--screen);border-radius:8px;touch-action:none}
 .ov{position:absolute;inset:4px;border-radius:8px;background:#0e0c12d9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
 .ov[hidden]{display:none}
+.fs{font:500 15px "Chakra Petch",sans-serif!important;background:transparent!important;color:var(--ink)!important;border:1px solid #ffffff33!important;padding:8px 18px!important;min-height:44px}
+.fs[hidden],#tip[hidden]{display:none}
+#tip{font-size:14px!important;color:var(--ink)!important;background:#ffffff12;border-radius:10px;padding:10px 12px}
 .ov h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:.02em}
 .ov h1 span{color:var(--acc)}
 .ov p{margin:0;color:var(--mute);font-size:15px;max-width:22em}
@@ -77,6 +81,8 @@ aside{flex:none;width:72px;display:flex;flex-direction:column;gap:6px}
         <p id="msg">Glisse le doigt sur le plateau pour déplacer, touche pour tourner, balaie vers le bas pour lâcher.</p>
         <p id="best"></p>
         <button id="go">Jouer</button>
+        <button id="fs" class="fs">Plein écran</button>
+        <p id="tip" hidden>Sur iPhone : dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Lance ensuite Cascade depuis son icône : il s'ouvre en plein écran.</p>
       </div>
     </div>
   </div>
@@ -201,6 +207,14 @@ addEventListener('keydown',e=>{const k={ArrowLeft:'left',ArrowRight:'right',Arro
   if(k){e.preventDefault();act[k]()}else if(e.key==='p'||e.key==='Escape')pause()});
 $('go').addEventListener('click',()=>{state==='pause'?pause():start()});
 $('pause').addEventListener('click',pause);
+const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+const de=document.documentElement,rfs=de.requestFullscreen||de.webkitRequestFullscreen;
+const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const syncFs=()=>{$('fs').hidden=!!(standalone||isFs())};syncFs();
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{syncFs();fit()}));
+$('fs').addEventListener('click',()=>{
+  if(rfs){try{const p=rfs.call(de);if(p&&p.catch)p.catch(()=>{$('tip').hidden=false})}catch(e){$('tip').hidden=false}}
+  else $('tip').hidden=false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});
 }
 </script>
