@@ -23,43 +23,43 @@
    IDEA: une console portable : boîtier, écran encastré, gros boutons
    PICTURE: le plateau de jeu lui-même, au centre, le plus grand possible
    COLOUR and TYPE: boîtier aubergine-charbon, écran presque noir, pièces aux couleurs maison ; Chakra Petch
-   LAYOUT: compteurs en haut, plateau au milieu, boutons sous le pouce */
+   LAYOUT: plateau le plus grand possible, compteurs en colonne à sa droite, boutons sous le pouce */
 :root{color-scheme:dark;--bg:#1f1a24;--case:#2a2331;--screen:#0e0c12;--ink:#f4eef6;--mute:#a99bb3;--acc:#ff8a5c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Chakra Petch",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;max-width:520px;margin:0 auto;
-  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-header{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:8px;align-items:stretch}
-.st,.nx{background:var(--case);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center}
-.st small,.nx small{font-size:13px;color:var(--mute)}
-.st b{font-size:20px;font-variant-numeric:tabular-nums;line-height:1.1}
+.app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;max-width:620px;margin:0 auto;
+  padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.main{display:flex;justify-content:center;gap:6px;min-height:0}
+aside{flex:none;width:72px;display:flex;flex-direction:column;gap:6px}
+.st,.nx{background:var(--case);border-radius:10px;padding:5px 7px;display:flex;flex-direction:column;justify-content:center}
+.st small,.nx small{font-size:12px;color:var(--mute)}
+.st b{font-size:18px;font-variant-numeric:tabular-nums;line-height:1.1}
 .nx{align-items:center;padding:4px 8px}
 #next{width:52px;height:34px}
-.ic{width:48px;border:0;border-radius:12px;background:var(--case);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ic{width:100%;height:52px;margin-top:auto;border:0;border-radius:12px;background:var(--case);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .ic:focus-visible,.pad button:focus-visible,.ov button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.well{position:relative;display:grid;place-items:center;min-height:0}
-.frame{position:relative;background:var(--case);padding:8px;border-radius:16px;box-shadow:0 10px 30px #0008,inset 0 1px 0 #ffffff14}
+.well{position:relative;flex:none;display:grid;place-items:center;min-height:0}
+.frame{position:relative;background:var(--case);padding:4px;border-radius:12px;box-shadow:0 10px 30px #0008,inset 0 1px 0 #ffffff14}
 #board{display:block;background:var(--screen);border-radius:8px;touch-action:none}
-.ov{position:absolute;inset:8px;border-radius:8px;background:#0e0c12d9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
+.ov{position:absolute;inset:4px;border-radius:8px;background:#0e0c12d9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
 .ov[hidden]{display:none}
 .ov h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:.02em}
 .ov h1 span{color:var(--acc)}
 .ov p{margin:0;color:var(--mute);font-size:15px;max-width:22em}
 .ov button{font:700 18px "Chakra Petch",sans-serif;border:0;border-radius:14px;padding:12px 28px;min-height:48px;background:var(--acc);color:#24130b;cursor:pointer}
 .pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.pad button{height:64px;border:0;border-radius:16px;background:var(--case);color:var(--ink);display:grid;place-items:center;touch-action:manipulation;cursor:pointer;box-shadow:inset 0 -3px 0 #0006,inset 0 1px 0 #ffffff12}
+.pad button{height:60px;border:0;border-radius:16px;background:var(--case);color:var(--ink);display:grid;place-items:center;touch-action:manipulation;cursor:pointer;box-shadow:inset 0 -3px 0 #0006,inset 0 1px 0 #ffffff12}
 .pad button.on{transform:translateY(2px);box-shadow:inset 0 -1px 0 #0006;background:#382f40}
 .pad button.rot{background:var(--acc);color:#24130b}
 .pad svg,.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .g{display:contents}
-@media (min-width:700px){.app{max-width:760px;gap:14px}.pad button{height:84px;border-radius:20px}.pad svg{width:34px;height:34px}.st b{font-size:24px}}
+@media (min-width:700px){.app{max-width:900px;gap:12px}aside{width:110px}.st b{font-size:24px}.pad button{height:84px;border-radius:20px}.pad svg{width:34px;height:34px}.st b{font-size:24px}}
 @media (min-width:700px) and (orientation:landscape){
-  .app{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}
-  header{grid-column:1/-1;max-width:760px;width:100%;justify-self:center}
-  .well{grid-column:2;grid-row:2}
+  .app{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:24px}
+  .main{grid-column:2;grid-row:1}
   .pad{display:contents}
-  .g{display:grid;gap:14px;grid-row:2;align-self:end;margin-bottom:4vh}
+  .g{display:grid;gap:14px;grid-row:1;align-self:end;margin-bottom:4vh}
   .gL{grid-column:1;grid-template-columns:1fr 1fr;justify-self:end;width:min(100%,260px)}
   .gR{grid-column:3;grid-template-columns:1fr 1fr;justify-self:start;width:min(100%,260px)}
   .gR .rot{grid-column:1/-1}
@@ -69,14 +69,7 @@ header{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="st"><small>Score</small><b id="score">0</b></div>
-    <div class="st"><small>Niveau</small><b id="level">1</b></div>
-    <div class="st"><small>Lignes</small><b id="lines">0</b></div>
-    <div class="nx"><small>Suivante</small><canvas id="next"></canvas></div>
-    <button class="ic" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
-  </header>
-  <div class="well" id="well">
+  <div class="main" id="main">  <div class="well" id="well">
     <div class="frame">
       <canvas id="board" aria-label="Plateau de jeu"></canvas>
       <div class="ov" id="ov">
@@ -86,6 +79,14 @@ header{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:
         <button id="go">Jouer</button>
       </div>
     </div>
+  </div>
+  <aside>
+    <div class="st"><small>Score</small><b id="score">0</b></div>
+    <div class="st"><small>Niveau</small><b id="level">1</b></div>
+    <div class="st"><small>Lignes</small><b id="lines">0</b></div>
+    <div class="nx"><small>Suivante</small><canvas id="next"></canvas></div>
+    <button class="ic" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+  </aside>
   </div>
   <div class="pad">
     <div class="g gL">
@@ -161,11 +162,11 @@ function drawNext(){
   m.forEach((row,r)=>row.forEach((v,c)=>{if(v)cell(nx,ox+(c-l)*s,oy+r*s,s,CO[nextK])}));
 }
 function fit(){
-  const w=$('well'),W=w.clientWidth-16,H=w.clientHeight-16;
+  const m=$('main'),a=document.querySelector('aside'),W=m.clientWidth-a.offsetWidth-6-8,H=m.clientHeight-8;
   cs=Math.max(10,Math.floor(Math.min(W/C,H/R)));
   const d=devicePixelRatio||1;bd.width=C*cs*d;bd.height=R*cs*d;bd.style.width=C*cs+'px';bd.style.height=R*cs+'px';bx.setTransform(d,0,0,d,0,0);draw();drawNext();
 }
-const ro=new ResizeObserver(fit);ro.observe($('well'));
+const ro=new ResizeObserver(fit);ro.observe($('main'));
 
 function loop(t){
   const dt=t-(last||t);last=t;
