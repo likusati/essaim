@@ -24,15 +24,15 @@
    IDEA: une console portable : boîtier, écran encastré, gros boutons
    PICTURE: le plateau de jeu lui-même, au centre, le plus grand possible
    COLOUR and TYPE: boîtier aubergine-charbon, écran presque noir, pièces aux couleurs maison ; Chakra Petch
-   LAYOUT: plateau le plus grand possible, compteurs en colonne à sa droite, aucun bouton, tout au doigt sur l'écran */
+   LAYOUT: plateau le plus grand possible, compteurs en bandeau fin au-dessus, aucun bouton, tout au doigt sur l'écran */
 :root{color-scheme:dark;--bg:#1f1a24;--case:#2a2331;--screen:#0e0c12;--ink:#f4eef6;--mute:#a99bb3;--acc:#ff8a5c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Chakra Petch",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr);gap:0;max-width:620px;margin:0 auto;
   padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
-.main{touch-action:none;display:flex;justify-content:center;gap:6px;min-height:0}
-aside{cursor:pointer;flex:none;width:72px;display:flex;flex-direction:column;gap:6px}
+.main{touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0}
+aside{order:-1;cursor:pointer;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px}
 .st,.nx{background:var(--case);border-radius:10px;padding:5px 7px;display:flex;flex-direction:column;justify-content:center}
 .st small,.nx small{font-size:12px;color:var(--mute)}
 .st b{font-size:18px;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -47,7 +47,7 @@ aside{cursor:pointer;flex:none;width:72px;display:flex;flex-direction:column;gap
 .ov h1 span{color:var(--acc)}
 .ov .go{color:var(--acc);font-weight:700;font-size:18px}
 .ov p{margin:0;color:var(--mute);font-size:15px;max-width:22em}
-@media (min-width:700px){.app{max-width:900px}aside{width:110px}.st b{font-size:24px}}
+@media (min-width:700px){.app{max-width:900px}.st b{font-size:24px}}
 
 </style>
 </head>
@@ -135,9 +135,9 @@ function drawNext(){
   m.forEach((row,r)=>row.forEach((v,c)=>{if(v)cell(nx,ox+(c-l)*s,oy+r*s,s,CO[nextK])}));
 }
 function fit(){
-  const m=$('main'),a=document.querySelector('aside'),W=m.clientWidth-a.offsetWidth-6-8,H=m.clientHeight-8;
+  const m=$('main'),a=document.querySelector('aside'),W=m.clientWidth-8,H=m.clientHeight-a.offsetHeight-6-8;
   cs=Math.max(10,Math.floor(Math.min(W/C,H/R)));
-  const d=devicePixelRatio||1;bd.width=C*cs*d;bd.height=R*cs*d;bd.style.width=C*cs+'px';bd.style.height=R*cs+'px';bx.setTransform(d,0,0,d,0,0);draw();drawNext();
+  const d=devicePixelRatio||1;bd.width=C*cs*d;bd.height=R*cs*d;bd.style.width=C*cs+'px';bd.style.height=R*cs+'px';a.style.width=(C*cs+8)+'px';bx.setTransform(d,0,0,d,0,0);draw();drawNext();
 }
 const ro=new ResizeObserver(fit);ro.observe($('main'));
 
