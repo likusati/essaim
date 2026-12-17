@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cascade">
-<meta name="theme-color" content="#1f1a24">
+<meta name="theme-color" content="#ff7a59">
 <meta name="description" content="Un jeu de blocs qui tombent, au doigt sur iPhone et iPad.">
 <link rel="apple-touch-icon" href="cascade-icon.png">
 <link rel="icon" href="cascade-icon.png">
@@ -23,30 +23,31 @@
 /* VOICE: un petit jeu d'arcade de poche, chaleureux, sans fioritures
    IDEA: une console portable : boîtier, écran encastré, gros boutons
    PICTURE: le plateau de jeu lui-même, au centre, le plus grand possible
-   COLOUR and TYPE: boîtier aubergine-charbon, écran presque noir, pièces aux couleurs maison ; Chakra Petch
+   COLOUR and TYPE: fond coucher de soleil jaune-orange-rose, écran violet profond, pièces couleurs bonbon ; Chakra Petch
    LAYOUT: plateau le plus grand possible, compteurs en bandeau fin au-dessus, aucun bouton, tout au doigt sur l'écran */
-:root{color-scheme:dark;--bg:#1f1a24;--case:#2a2331;--screen:#0e0c12;--ink:#f4eef6;--mute:#a99bb3;--acc:#ff8a5c}
+:root{color-scheme:light;--bg:linear-gradient(160deg,#ffcf4d 0%,#ff8a5b 45%,#ff5fa2 100%);--case:#fffdf8;--screen:#2b1a5c;--ink:#2b1a5c;--mute:#8a6f9e;--acc:#ffcf4d}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Chakra Petch",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:var(--bg) fixed;color:var(--ink);font:16px/1.4 "Chakra Petch",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr);gap:0;max-width:620px;margin:0 auto;
   padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 .main{touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0}
 aside{order:-1;cursor:pointer;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px}
-.st,.nx{background:var(--case);border-radius:10px;padding:5px 7px;display:flex;flex-direction:column;justify-content:center}
+.st,.nx{background:var(--case);box-shadow:0 3px 0 #0000001f;border-radius:12px;padding:5px 7px;display:flex;flex-direction:column;justify-content:center}
 .st small,.nx small{font-size:12px;color:var(--mute)}
 .st b{font-size:18px;font-variant-numeric:tabular-nums;line-height:1.1}
 .nx{align-items:center;padding:4px 8px}
 #next{width:52px;height:34px}
 .well{position:relative;flex:none;display:grid;place-items:center;min-height:0}
-.frame{position:relative;background:var(--case);padding:4px;border-radius:12px;box-shadow:0 10px 30px #0008,inset 0 1px 0 #ffffff14}
+.frame{position:relative;background:#fffdf8;padding:5px;border-radius:14px;box-shadow:0 12px 28px #7a1f4a55}
 #board{display:block;background:var(--screen);border-radius:8px;touch-action:none}
-.ov{cursor:pointer;position:absolute;inset:4px;border-radius:8px;background:#0e0c12d9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
+.ov{cursor:pointer;position:absolute;inset:5px;border-radius:9px;background:#2b1a5ce6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
 .ov[hidden]{display:none}
 .ov h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:.02em}
 .ov h1 span{color:var(--acc)}
 .ov .go{color:var(--acc);font-weight:700;font-size:18px}
-.ov p{margin:0;color:var(--mute);font-size:15px;max-width:22em}
+.ov h1{color:#fff}
+.ov p{margin:0;color:#d9cdf5;font-size:15px;max-width:22em}
 @media (min-width:700px){.app{max-width:900px}.st b{font-size:24px}}
 
 </style>
@@ -76,7 +77,7 @@ aside{order:-1;cursor:pointer;flex:none;display:grid;grid-template-columns:repea
 {
 const C=10,R=20;
 const SH={I:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],O:[[1,1],[1,1]],T:[[0,1,0],[1,1,1],[0,0,0]],S:[[0,1,1],[1,1,0],[0,0,0]],Z:[[1,1,0],[0,1,1],[0,0,0]],J:[[1,0,0],[1,1,1],[0,0,0]],L:[[0,0,1],[1,1,1],[0,0,0]]};
-const CO={I:'#ff7a6b',O:'#f3d27a',T:'#3fc1b0',S:'#b47ce8',Z:'#6fb7ff',J:'#c8e06a',L:'#ff9ec7'};
+const CO={I:'#ff4d6d',O:'#ffd23f',T:'#2ee6a6',S:'#38c6ff',Z:'#b06cff',J:'#ff8c2e',L:'#ff5fcf'};
 const PTS=[0,100,300,500,800];
 const bd=document.getElementById('board'),bx=bd.getContext('2d');
 const nc=document.getElementById('next'),nx=nc.getContext('2d');
@@ -118,7 +119,7 @@ function cell(ctx,x,y,s,col,ghost){
 }
 function draw(){
   const s=cs;bx.clearRect(0,0,C*s,R*s);
-  bx.strokeStyle='#ffffff0a';bx.lineWidth=1;
+  bx.strokeStyle='#ffffff14';bx.lineWidth=1;
   for(let c=1;c<C;c++){bx.beginPath();bx.moveTo(c*s+.5,0);bx.lineTo(c*s+.5,R*s);bx.stroke()}
   for(let r=1;r<R;r++){bx.beginPath();bx.moveTo(0,r*s+.5);bx.lineTo(C*s,r*s+.5);bx.stroke()}
   if(!grid)return;
